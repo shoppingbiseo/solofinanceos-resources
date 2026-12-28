@@ -299,6 +299,36 @@ td small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3
 }
 .own-tag { border-color: var(--line-strong); color: var(--muted); }
 
+/* ---------- featured (M1) ---------- */
+.featured .section-head { margin-bottom: 18px; }
+.featured-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 22px 30px;
+  align-items: center;
+  border-color: #b9d1c1;
+  padding: 28px;
+}
+.featured-card h3 { font-size: clamp(1.42rem, 2.5vw, 1.82rem); }
+.featured-card .lang { color: var(--accent); }
+.featured-copy { display: flex; flex-direction: column; gap: 10px; }
+.featured-copy .facts { margin-top: 4px; }
+.featured-copy .cta-row { margin-top: 6px; }
+.featured-note { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.featured-media { margin: 0; }
+.featured-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+@media (max-width: 760px) {
+  .featured-card { grid-template-columns: 1fr; padding: 22px 18px 20px; }
+  .featured-copy .facts li { grid-template-columns: 5.4em 1fr; }
+}
+
 /* ---------- steps ---------- */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: step; }
 .steps li {
@@ -396,6 +426,7 @@ td small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3
   .btn.secondary { background: transparent; color: var(--accent); }
   thead th { background: #1a1d14; }
   .code { border-color: #33452f; }
+  .featured-card { border-color: #33452f; }
 }
 
 @media print {
