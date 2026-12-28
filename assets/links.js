@@ -18,6 +18,18 @@ window.SOLO_AFFILIATE_LINKS = {
   zapier: ""      // PartnerStack → Zapier affiliate tracking URL
 };
 
+/* ---------------------------------------------------------------------------
+   Cookie-free, privacy-friendly analytics slot (GoatCounter, free tier)
+   ---------------------------------------------------------------------------
+   Paste the GoatCounter count endpoint for this site when the account exists:
+     https://<code>.goatcounter.com/count
+   Leave "" to keep analytics completely off — assets/analytics.js then makes
+   no network request at all. This is a public URL, not a secret.
+   --------------------------------------------------------------------------- */
+window.SOLO_ANALYTICS = {
+  goatcounter: ""
+};
+
 (function () {
   var links = window.SOLO_AFFILIATE_LINKS || {};
   var nodes = document.querySelectorAll("a[data-affiliate]");
