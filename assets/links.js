@@ -27,7 +27,7 @@ window.SOLO_AFFILIATE_LINKS = {
    no network request at all. This is a public URL, not a secret.
    --------------------------------------------------------------------------- */
 window.SOLO_ANALYTICS = {
-  goatcounter: ""
+  goatcounter: "https://solofinanceos.goatcounter.com/count"
 };
 
 (function () {
