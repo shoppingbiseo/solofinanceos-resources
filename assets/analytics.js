@@ -8,16 +8,26 @@
      window.SOLO_ANALYTICS = { goatcounter: "https://<code>.goatcounter.com/count" }
    While that string is empty this file makes NO network request at all.
 
-   Self-test / internal traffic exclusion — any ONE of these skips everything:
+   Self-test / internal traffic exclusion — any ONE of these skips counting:
      - navigator.webdriver === true      (Playwright QA, 24h guard engine)
      - localStorage.sfos_notrack === '1'
      - URL has ?notrack=1  or  #notrack
      - localhost / 127.0.0.1 / file:
 
+   UTM pass-through (runs on its own, also when counting is off):
+     UTM parameters on the hub URL (utm_source, utm_medium, utm_campaign,
+     utm_term, utm_content) are copied onto every outbound checkout link
+     (buy.polar.sh / polar.sh/checkout, shonster147.gumroad.com) so the
+     campaign reaches the checkout session. Query values the link already
+     carries (e.g. ?discount_code=…) are kept. Opt-out (?notrack=1,
+     #notrack, localStorage.sfos_notrack='1') stops the pass-through too.
+     Links that are not checkout links are untouched.
+
    Events (GoatCounter "events"):
      m1_click                     Featured M1 CTA (Polar checkout, $19)
      hub_outbound_polar/<key>     en | kr | jp | uk | kit | team5 | team15
      hub_outbound_gumroad/en      Gumroad EN edition
+     hub_outbound_soomgo/<key>    Soomgo profile (KR page: profile)
      hub_affiliate_click/<key>    freshbooks | kit | zapier
      hub_outbound_pinterest       Pinterest profile link in the footer
      resource_download/<file>     any link to a downloadable file (.pdf, .xlsx …)
@@ -29,22 +39,79 @@
   var endpoint = typeof cfg.goatcounter === 'string' ? cfg.goatcounter.trim() : '';
   var CONFIGURED = /^https:\/\/[a-z0-9-]+\.goatcounter\.com\/count$/.test(endpoint);
 
-  function isSelfTest() {
-    if (navigator.webdriver === true) return true;               // Playwright / headless QA
+  function hasOptOut() {
     try {
       if (window.localStorage && window.localStorage.getItem('sfos_notrack') === '1') return true;
     } catch (e) { /* storage blocked — ignore */ }
     var search = window.location.search || '';
-    if (/(?:^|[?&])notrack=1(?:&|$)/.test(search)) return true;  // ?notrack=1
+    if (/(?:^|[?&])notrack=1(?:&|$)/.test(search)) return true;   // ?notrack=1
     var hash = window.location.hash || '';
-    if (/^#notrack(?:$|[&#])/.test(hash)) return true;           // #notrack
+    if (/^#notrack(?:$|[&#])/.test(hash)) return true;            // #notrack
+    return false;
+  }
+
+  function isSelfTest() {
+    if (navigator.webdriver === true) return true;               // Playwright / headless QA
+    if (hasOptOut()) return true;
     var host = window.location.hostname || '';
     if (!host || host === 'localhost' || host === '127.0.0.1' || window.location.protocol === 'file:') return true;
     return false;
   }
 
+  /* ---------------------------------------------------------------------
+     UTM pass-through — hub URL → outbound checkout link
+     --------------------------------------------------------------------- */
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var CHECKOUT_LINK = /^https:\/\/(?:buy\.polar\.sh\/|polar\.sh\/checkout\/|shonster147\.gumroad\.com\/)/i;
+
+  function readIncomingUtm() {
+    var found = {};
+    var search = window.location.search || '';
+    if (search.length < 2) return found;
+    var parts = search.substring(1).split('&');
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      var at = parts[i].indexOf('=');
+      var k = at < 0 ? parts[i] : parts[i].slice(0, at);
+      var v = at < 0 ? '' : parts[i].slice(at + 1);
+      try { k = decodeURIComponent(k); } catch (e) { continue; }
+      if (UTM_KEYS.indexOf(k) === -1) continue;
+      try { v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) { /* keep raw value */ }
+      if (v) found[k] = v;
+    }
+    return found;
+  }
+
+  var INCOMING_UTM = hasOptOut() ? {} : readIncomingUtm();
+
+  function applyUtm() {
+    var keys = Object.keys(INCOMING_UTM);
+    if (!keys.length) return 0;
+    var nodes = document.querySelectorAll('a[href]');
+    var changed = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      var href = a.getAttribute('href') || '';
+      if (!CHECKOUT_LINK.test(href)) continue;
+      try {
+        var u = new URL(href, window.location.href);
+        for (var j = 0; j < keys.length; j++) u.searchParams.set(keys[j], INCOMING_UTM[keys[j]]);
+        var next = u.toString();
+        if (next !== href) { a.setAttribute('href', next); changed++; }
+      } catch (e) { /* keep the original link */ }
+    }
+    return changed;
+  }
+
   var SELF_TEST = isSelfTest();
-  window.SOLO_ANALYTICS_STATE = { configured: CONFIGURED, selfTest: SELF_TEST, sent: [] };
+  var UTM_APPLIED = applyUtm();
+  window.SOLO_ANALYTICS_STATE = {
+    configured: CONFIGURED,
+    selfTest: SELF_TEST,
+    sent: [],
+    utm: INCOMING_UTM,
+    utmApplied: UTM_APPLIED
+  };
 
   // Not configured yet, or a self-test visit: load nothing, send nothing.
   if (!CONFIGURED || SELF_TEST) return;
@@ -109,6 +176,9 @@
     if (kind === 'hub_outbound_gumroad') {
       return { path: 'hub_outbound_gumroad/' + (id || 'en'), title: 'Gumroad checkout: ' + (id || 'en') };
     }
+    if (kind === 'hub_outbound_soomgo') {
+      return { path: 'hub_outbound_soomgo/' + (id || 'profile'), title: 'Soomgo profile: ' + (id || 'profile') };
+    }
     if (kind === 'hub_affiliate_click') {
       return { path: 'hub_affiliate_click/' + (id || 'other'), title: 'Affiliate link: ' + (id || 'other') };
     }
@@ -122,6 +192,7 @@
     var el = ev.target;
     var a = el && el.closest ? el.closest('a') : null;
     if (!a) return;
+    applyUtm();   // picks up links added after load, before the browser follows them
     var e = eventFor(a);
     if (!e) return;
     e.event = true;

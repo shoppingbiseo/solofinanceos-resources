@@ -1,0 +1,64 @@
+/* SoloFinanceOS — Korean landing (/kr/) additions on top of ../assets/styles.css */
+
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+html[lang="ko"] h1 { max-width: 24ch; }
+html[lang="ko"] .eyebrow { letter-spacing: 0.04em; }
+
+/* Launch discount on/off (the inline script at the foot of kr/index.html sets
+   html.kr-launch-over once 2027-01-03 23:59:59 KST has passed). */
+.when-over { display: none; }
+html.kr-launch-over .when-live { display: none !important; }
+html.kr-launch-over .when-over { display: inline; }
+
+/* price block inside the buy card */
+.kr-price {
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid #c9dccf;
+}
+.kr-price s { color: var(--muted); margin-right: 6px; }
+.kr-price strong { font-size: 1.5em; letter-spacing: -0.01em; }
+.kr-price .sub { display: block; font-family: var(--sans); font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* custom tiers */
+.tiers { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+@media (max-width: 900px) { .tiers { grid-template-columns: 1fr; } }
+.tier { gap: 8px; }
+.tier .tier-name { font-family: var(--serif); font-size: 1.3rem; margin: 0; }
+.tier .tier-price { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; color: var(--ink); margin: 0; letter-spacing: -0.01em; }
+.tier .tier-for { margin: 0; color: var(--ink); font-size: 15px; }
+.tier .facts { font-size: 14px; }
+.tier .facts li { grid-template-columns: 4.6em 1fr; }
+.tier .tier-foot { margin: auto 0 0; padding-top: 8px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* FAQ */
+.faq { display: grid; gap: 10px; max-width: 78ch; }
+.faq details {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+}
+.faq summary { cursor: pointer; font-weight: 650; font-size: 15.5px; list-style-position: inside; }
+.faq details p { margin: 8px 0 2px; color: var(--muted); font-size: 14.5px; }
+
+/* two-column table (kr page only) — sheet names stay on one line, table scrolls sideways on phones */
+.kr-table table { min-width: 100%; }
+.kr-table tbody th { white-space: nowrap; }
+
+/* long file name: let it wrap inside narrow cards */
+.code.file { white-space: normal; word-break: break-all; }
+
+/* tier + buy details list a bit tighter on phones */
+@media (max-width: 720px) {
+  .facts li { grid-template-columns: 5.6em 1fr; }
+  .tier .facts li { grid-template-columns: 4.4em 1fr; }
+  .kr-price strong { font-size: 1.35em; }
+}
