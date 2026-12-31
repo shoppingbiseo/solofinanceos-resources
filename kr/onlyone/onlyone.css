@@ -1,0 +1,403 @@
+/* 비상교육 온리원 라이브 10일 무료체험 안내 — 독립 페이지 전용 스타일 */
+/* 다른 페이지(/, /kr/)와 공유하지 않으며 이 페이지에서만 쓰입니다. */
+
+:root {
+  --ink: #1d2228;
+  --body: #343a42;
+  --muted: #5d6672;
+  --line: #e2e6eb;
+  --soft: #f4f6f8;
+  --paper: #ffffff;
+  --accent: #c3342c;
+  --accent-dark: #a42821;
+  --accent-soft: #fdf3f1;
+  --accent-line: #f0d6d2;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", "Nanum Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.01em;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: #fff;
+  z-index: 10;
+}
+.skip-link:focus { left: 8px; top: 8px; }
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- 대가성 문구 (본문 최상단) ---------- */
+.disclosure {
+  margin: 0;
+  padding: 12px 20px;
+  background: #fff8e6;
+  border-bottom: 1px solid #efe1b8;
+  color: #574a2a;
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: center;
+}
+.disclosure strong {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #5b4a1c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  vertical-align: 1px;
+}
+
+/* ---------- 상단 머리 ---------- */
+.site-head {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.site-head .wrap { padding-top: 16px; padding-bottom: 16px; }
+.kicker {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+/* ---------- 본문 ---------- */
+.hero { padding-top: 34px; }
+
+h1 {
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-size: clamp(1.55rem, 5vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-size: 17.5px;
+  line-height: 1.85;
+}
+.lede strong { font-weight: 700; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.cta-row { margin: 0; }
+
+.btn {
+  display: inline-block;
+  padding: 15px 28px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+.btn:hover { background: var(--accent-dark); }
+.btn:focus-visible {
+  outline: 3px solid #f2b5b0;
+  outline-offset: 2px;
+}
+
+.btn-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+/* ---------- 목차 ---------- */
+.toc {
+  margin-top: 30px;
+  padding: 16px 20px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+.toc-title {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.toc ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+/* ---------- 섹션 ---------- */
+.section { margin-top: 46px; scroll-margin-top: 12px; }
+
+h2 {
+  position: relative;
+  margin: 0 0 16px;
+  padding-left: 15px;
+  color: var(--ink);
+  font-size: 1.42rem;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+}
+h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+h3 {
+  margin: 28px 0 8px;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+
+p { margin: 0 0 14px; }
+.small { color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+
+/* ---------- 공식 안내 이미지 ---------- */
+.figs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 0;
+}
+.figs figure { margin: 0; }
+.figs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.figs figcaption {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------- 학년별 수업 형태 표 ---------- */
+.table-wrap {
+  margin: 12px 0 10px;
+  overflow-x: auto;
+}
+.grade {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.grade caption {
+  padding: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+}
+.grade th,
+.grade td {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.grade thead th {
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+.grade tbody th {
+  width: 44%;
+  background: #fbfcfd;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- 확인할 다섯 가지 ---------- */
+.checklist {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: check;
+}
+.checklist li {
+  position: relative;
+  padding-left: 42px;
+  counter-increment: check;
+}
+.checklist li + li { margin-top: 22px; }
+.checklist li::before {
+  content: counter(check);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-dark);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 26px;
+  text-align: center;
+}
+.checklist h3 { margin: 0 0 4px; font-size: 1.06rem; }
+.checklist p { margin: 0; }
+
+/* ---------- 혜택 카드 ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+}
+.card {
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fbfcfd;
+}
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+}
+.card p {
+  margin: 0;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.notes {
+  margin: 10px 0 0;
+  padding-left: 19px;
+  color: var(--body);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.notes li { margin-bottom: 5px; }
+.notes li::marker { color: var(--muted); }
+
+/* ---------- 신청 박스 ---------- */
+.cta-box {
+  margin-top: 26px;
+  padding: 26px 20px 22px;
+  border: 1px solid var(--accent-line);
+  border-radius: 14px;
+  background: var(--accent-soft);
+  text-align: center;
+}
+.banner-link { display: inline-block; }
+.banner-link img {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--accent-line);
+  border-radius: 8px;
+}
+.banner-note {
+  max-width: 520px;
+  margin: 12px auto 20px;
+  color: #624f4c;
+  font-size: 13.5px;
+  line-height: 1.7;
+  text-align: left;
+}
+.cta-box .btn-note { color: #6a5551; }
+
+/* ---------- 꼬리말 ---------- */
+.site-foot {
+  margin-top: 56px;
+  padding: 24px 0 38px;
+  border-top: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.site-foot p { margin: 0 0 6px; }
+.site-foot strong { color: var(--ink); }
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 680px) {
+  body { font-size: 16.5px; }
+  .hero { padding-top: 26px; }
+  .lede { font-size: 17px; }
+  .section { margin-top: 38px; }
+  h2 { font-size: 1.3rem; }
+  .cards { grid-template-columns: 1fr; }
+  .figs { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+  .btn { display: block; width: 100%; padding: 16px 18px; }
+  .grade { font-size: 15px; }
+  .grade th, .grade td { padding: 10px 11px; }
+  .cta-box { padding: 22px 16px 18px; }
+  .disclosure { text-align: left; font-size: 13.5px; padding: 11px 16px; }
+}
+
+@media (max-width: 380px) {
+  .wrap { padding: 0 16px; }
+  .checklist li { padding-left: 36px; }
+  .grade tbody th { width: 50%; }
+}
