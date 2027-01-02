@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shoppingbiseo.github.io/solofinanceos-resources/sitemap.xml
